@@ -1,0 +1,138 @@
+<style>
+  img {
+    border-radius: 40px;
+  }
+</style>
+
+<h3 class="text-center" style="color:aquamarine">Let's Learn DataBinding</h3>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Name is: {{myName}}</div>
+  <div>Name is: <span [innerHTML]="myName"></span></div>
+  <div>Name is: <span bind-innerHTML="myName"></span></div>
+
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPJARAnM4WDtLmY7lOMvZsVY-B6VWWowKJ9g&s" alt="" />
+  <img src='{{img_url}}' alt="" class="mx-1" />
+  <img [src]='img_url' alt="" class="mx-1" />
+  <img bind-src='img_url' alt="" class="mx-1" />
+  <div class="m-1"></div>
+
+  <input placeholder="Enter something..." type="text" value="Virat Kohli" />
+  1 way:<input value="{{myName}}" class="mx-2" />
+  1 way:<input [value]="myName" class="mx-2" />
+  1 way:<input bind-value="myName" class="mx-2" /><br />
+  2 way:<input [(ngModel)]="myName" class="mx-2" />
+  2 way:<input bindon-ngModel="myName" class="mx-2" />
+  <div class="m-1"></div>
+
+  <button class="btn btn-success mx-2" disabled>Click Me</button>
+  <button class="btn btn-success mx-2" disabled="{{flag}}">Click Me</button>
+  <button class="btn btn-success mx-2" [disabled]="flag">Click Me</button>
+  <button class="btn btn-success mx-2" bind-disabled="flag">Click Me</button>
+
+
+  <button class="btn btn-success mx-2" (click)="f1()">invoke F1</button>
+  <button class="btn btn-success mx-2" on-click="f1()">invoke F1</button>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Property & Attribute DataBinding</div>
+  <input type="text" value="Virat Kohli" id="mybox1">
+
+  <table class="table table-bordered">
+    <tbody>
+      <tr>
+        <th>Month</th>
+        <th>Savings</th>
+        <th>Savings for holiday!</th>
+      </tr>
+      <tr>
+        <td>January</td>
+        <td>$100</td>
+        <!-- <td [rowSpan]="rowspanValue">$50</td> -->
+        <td [attr.rowspan]="rowspanValue">$50</td>
+      </tr>
+      <tr>
+        <td>February</td>
+        <td>$80</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Add 2 numbers using 2-way binding:</div>
+  Num1: <input type="number" [(ngModel)]="num1" class="mx-2" />
+  Num2: <input type="number" [(ngModel)]="num2" />
+  <div>Addition of {{num1}} & {{num2}} is {{num1+num2}}</div>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Add 2 numbers using Template Reference variable:</div>
+  Num1: <input type="number" #box1 />
+  Num2: <input type="number" ref-box2 />
+  <button class="btn btn-primary" (click)="addition(box1.value , box2.value)">Add</button>
+  <div>Addition is {{addResult}}</div>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Assignment-1 (Toggle Visibility)</div>
+  <h1 [hidden]="!flag">Helloooooooooooooooooooooooooooooooooooooooooooo</h1>
+  <button class="btn btn-primary" (click)="toggleFlag()">{{flag?'Hide':'Show'}}</button>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Assignment-2, text-area with Remaining Characters</div>
+  <textarea maxlength="100" [(ngModel)]="msg"></textarea>
+  <div>Remaining Characters: {{100 - msg.length}}</div>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Assignment-3, print the selected dropdown value</div>
+  <select [(ngModel)]="selectedState">
+    <option>State-1</option>
+    <option>State-2</option>
+    <option>State-3</option>
+    <option>State-4</option>
+    <option>State-5</option>
+    <option>State-6</option>
+    <option>State-7</option>
+    <option>State-8</option>
+    <option>State-9</option>
+    <option>State-10</option>
+  </select>
+  <div>Selected state:{{selectedState}}</div>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Assignment-4,perform arithmetic operations</div>
+  <input type="number" [(ngModel)]="num1" />
+  <select [(ngModel)]="op" class="mx-3">
+    <option>+</option>
+    <option>-</option>
+    <option>*</option>
+    <option>/</option>
+  </select>
+  <input type="number" [(ngModel)]="num2" />
+
+  <div>{{num1}} {{op}} {{num2}} is: {{performOperation()}}</div>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Assignment-5, toggle the type of input box to (text/password)</div>
+  <input [type]="flag ? 'password' : 'text' " value="abcdef" />
+  <button class="btn btn-primary mx-2" (click)="flag=!flag">Toggle password</button>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Assignment-6, increment decrement and reset</div>
+  <h2>Count is: {{count}}</h2>
+  <button class="btn btn-secondary" (click)="count = count-1">Decrement</button>
+  <button class="btn btn-danger mx-2" (click)="count = 0">Reset</button>
+  <button class="btn btn-primary" (click)="count = count+1">Increment</button>
+</div>
+
+<div class="p-2 m-2 border border border-3 rounded-3">
+  <div>Assignment-7, Dark / Light Theme</div>
+  <button class="btn btn-primary" (click)="changeTheme()">{{flag?'Dark':'Light'}}</button>
+</div>
